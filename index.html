@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentPerformanceFactors — Data Cleaning & Manipulation Lab</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --code-bg: #020617;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--accent); }
+    h3 { margin: 18px 0 8px; font-size: 1rem; color: #e2e8f0; }
+    p, li { color: #cbd5e1; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn.secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.success {
+      background: var(--accent-2);
+      color: #052e16;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    input[type="file"] {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .status-pill {
+      margin-left: auto;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .panel.active { display: block; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .card-label { font-size: 0.8rem; color: var(--muted); }
+    .card-value { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 10px 0 18px;
+      max-height: 360px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: #0f172a;
+      color: var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    tr:nth-child(even) td { background: rgba(15, 23, 42, 0.35); }
+    .log-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.83rem;
+      color: #a7f3d0;
+      white-space: pre-wrap;
+      margin: 10px 0 16px;
+    }
+    pre.code-block {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+    .note {
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 10px 0 16px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="padding: 0;">
+      <h1>StudentPerformanceFactors — Interactive Data Cleaning &amp; Manipulation</h1>
+      <p class="subtitle">Run all 5 Pandas &amp; NumPy pipeline steps directly in your browser on localhost.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <label for="csvFile" class="btn secondary" style="cursor:pointer;">
+        Upload StudentPerformanceFactors.csv
+      </label>
+      <input id="csvFile" type="file" accept=".csv,text/csv" style="display:none;" />
+      <button id="loadDemoBtn" class="btn">Load Sample Dataset (50 rows)</button>
+      <button id="downloadCsvBtn" class="btn success" disabled>Download Processed CSV</button>
+      <a href="/student_performance_cleaning.py" download class="btn secondary">Download Python Script</a>
+      <span id="statusPill" class="status-pill">Waiting for CSV file...</span>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="step1">1. Data Understanding</button>
+      <button class="tab-btn" data-tab="step2">2. Data Cleaning</button>
+      <button class="tab-btn" data-tab="step3">3. Standardization (Z-Score)</button>
+      <button class="tab-btn" data-tab="step4">4. Data Transformation</button>
+      <button class="tab-btn" data-tab="step5">5. Final Validation</button>
+    </div>
+
+    <section id="step1" class="panel active">
+      <h2>Step 1: Data Understanding</h2>
+      <p>Upload <code>StudentPerformanceFactors.csv</code> or click <strong>Load Sample Dataset</strong> above to inspect shape, columns, data types, and summary statistics.</p>
+      <div id="step1Content"></div>
+    </section>
+
+    <section id="step2" class="panel">
+      <h2>Step 2: Data Cleaning (Missing Values, Duplicates, Inconsistent Text, Data Types)</h2>
+      <div id="step2Content"></div>
+    </section>
+
+    <section id="step3" class="panel">
+      <h2>Step 3: Standardization (Z = (X - Mean) / Standard Deviation)</h2>
+      <div id="step3Content"></div>
+    </section>
+
+    <section id="step4" class="panel">
+      <h2>Step 4: Data Transformation (map, replace, ordinal, get_dummies, skew &amp; log1p)</h2>
+      <div id="step4Content"></div>
+    </section>
+
+    <section id="step5" class="panel">
+      <h2>Step 5: Final Validation &amp; Comparison</h2>
+      <div id="step5Content"></div>
+    </section>
+  </main>
+
+  <script>
+    const EXPECTED_NUM_COLS = [
+      "Hours_Studied", "Attendance", "Sleep_Hours",
+      "Previous_Scores", "Tutoring_Sessions", "Physical_Activity", "Exam_Score"
+    ];
+    const NUM_FEATURES = [
+      "Hours_Studied", "Attendance", "Sleep_Hours",
+      "Previous_Scores", "Tutoring_Sessions", "Physical_Activity"
+    ];
+    const BINARY_COLS = ["Extracurricular_Activities", "Internet_Access", "Learning_Disabilities"];
+    const ORDINAL_LMH_COLS = [
+      "Parental_Involvement", "Access_to_Resources",
+      "Motivation_Level", "Family_Income", "Teacher_Quality"
+    ];
+    const NOMINAL_COLS = ["School_Type", "Gender"];
+
+    let state = { raw: null, clean: null, processed: null };
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // RFC-4180 CSV parser
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field);
+            field = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+
+      const nonEmpty = rows.filter(r => r.some(cell => cell.trim() !== ""));
+      if (nonEmpty.length < 2) throw new Error("CSV must contain a header row and at least one data row.");
+      const headers = nonEmpty[0].map(h => h.trim());
+      const data = nonEmpty.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          const val = idx < r.length ? r[idx] : "";
+          obj[h] = val === "" ? null : val;
+        });
+        return obj;
+      });
+      return { headers, data };
+    }
+
+    function isMissing(v) {
+      return v === null || v === undefined || (typeof v === "string" && v.trim() === "") || (typeof v === "number" && Number.isNaN(v));
+    }
+
+    function cloneRows(rows) {
+      return rows.map(r => ({ ...r }));
+    }
+
+    function inferColumns(rows, headers) {
+      const numCols = [];
+      const catCols = [];
+      headers.forEach(col => {
+        const vals = rows.map(r => r[col]).filter(v => !isMissing(v));
+        const allNum = vals.length > 0 && vals.every(v => !Number.isNaN(Number(v)));
+        if (allNum) numCols.push(col);
+        else catCols.push(col);
+      });
+      return { numCols, catCols };
+    }
+
+    function toNumArray(rows, col) {
+      return rows.map(r => r[col]).filter(v => !isMissing(v)).map(Number);
+    }
+
+    function mean(arr) {
+      return arr.reduce((a, b) => a + b, 0) / arr.length;
+    }
+
+    function median(arr) {
+      const s = [...arr].sort((a, b) => a - b);
+      const mid = Math.floor(s.length / 2);
+      return s.length % 2 === 0 ? (s[mid - 1] + s[mid]) / 2 : s[mid];
+    }
+
+    function std(arr, ddof = 1) {
+      if (arr.length <= ddof) return 0;
+      const m = mean(arr);
+      const sumSq = arr.reduce((acc, x) => acc + (x - m) ** 2, 0);
+      return Math.sqrt(sumSq / (arr.length - ddof));
+    }
+
+    function quantile(arr, q) {
+      const s = [...arr].sort((a, b) => a - b);
+      const pos = (s.length - 1) * q;
+      const base = Math.floor(pos);
+      const rest = pos - base;
+      return s[base + 1] !== undefined ? s[base] + rest * (s[base + 1] - s[base]) : s[base];
+    }
+
+    // Pandas-compatible adjusted Fisher-Pearson sample skewness
+    function skewness(arr) {
+      const n = arr.length;
+      if (n < 3) return 0;
+      const m = mean(arr);
+      const s = std(arr, 1);
+      if (s === 0) return 0;
+      const m3 = arr.reduce((acc, x) => acc + ((x - m) / s) ** 3, 0);
+      return (n / ((n - 1) * (n - 2))) * m3;
+    }
+
+    function mode(arr) {
+      const counts = new Map();
+      arr.forEach(v => counts.set(v, (counts.get(v) || 0) + 1));
+      let best = arr[0], bestCount = -1;
+      for (const [k, c] of counts.entries()) {
+        if (c > bestCount) { best = k; bestCount = c; }
+      }
+      return best;
+    }
+
+    function escapeHtml(val) {
+      if (val === null || val === undefined) return '<span style="color:#f59e0b">NaN</span>';
+      return String(val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderTable(headers, rows, maxRows = 10) {
+      const slice = rows.slice(0, maxRows);
+      const thead = "<tr>" + headers.map(h => `<th>${escapeHtml(h)}</th>`).join("") + "</tr>";
+      const tbody = slice.map(r =>
+        "<tr>" + headers.map(h => `<td>${escapeHtml(r[h])}</td>`).join("") + "</tr>"
+      ).join("");
+      return `<div class="table-wrap"><table><thead>${thead}</thead><tbody>${tbody}</tbody></table></div>`;
+    }
+
+    function runPipeline(rawHeaders, rawData, sourceLabel) {
+      // Convert numeric-looking values cleanly for raw stats while preserving missing
+      const df = cloneRows(rawData);
+      const { numCols: rawNumCols, catCols: rawCatCols } = inferColumns(df, rawHeaders);
+      df.forEach(r => {
+        rawNumCols.forEach(c => {
+          if (!isMissing(r[c])) r[c] = Number(r[c]);
+        });
+      });
+
+      // ---------------- STEP 1: DATA UNDERSTANDING ----------------
+      const head5 = df.slice(0, 5);
+      const tail5 = df.slice(-5);
+
+      const infoRows = rawHeaders.map((col, idx) => {
+        const nonNull = df.filter(r => !isMissing(r[col])).length;
+        let dtype = "object";
+        if (rawNumCols.includes(col)) {
+          const vals = toNumArray(df, col);
+          const hasMissing = nonNull < df.length;
+          const allInt = vals.every(Number.isInteger);
+          dtype = (!hasMissing && allInt) ? "int64" : "float64";
+        }
+        return { "#": idx, Column: col, "Non-Null Count": `${nonNull} non-null`, Dtype: dtype };
+      });
+
+      const describeRows = rawNumCols.map(col => {
+        const arr = toNumArray(df, col);
+        return {
+          Column: col,
+          count: arr.length,
+          mean: mean(arr).toFixed(2),
+          std: std(arr, 1).toFixed(2),
+          min: Math.min(...arr).toFixed(2),
+          "25%": quantile(arr, 0.25).toFixed(2),
+          "50%": quantile(arr, 0.5).toFixed(2),
+          "75%": quantile(arr, 0.75).toFixed(2),
+          max: Math.max(...arr).toFixed(2),
+        };
+      });
+
+      document.getElementById("step1Content").innerHTML = `
+        <div class="cards">
+          <div class="card"><div class="card-label">Rows</div><div class="card-value">${df.length.toLocaleString()}</div></div>
+          <div class="card"><div class="card-label">Columns</div><div class="card-value">${rawHeaders.length}</div></div>
+          <div class="card"><div class="card-label">Numerical Columns</div><div class="card-value">${rawNumCols.length}</div></div>
+          <div class="card"><div class="card-label">Categorical Columns</div><div class="card-value">${rawCatCols.length}</div></div>
+        </div>
+        <h3>First 5 Rows — <code>df.head()</code></h3>
+        ${renderTable(rawHeaders, head5, 5)}
+        <h3>Last 5 Rows — <code>df.tail()</code></h3>
+        ${renderTable(rawHeaders, tail5, 5)}
+        <h3>Column Info — <code>df.info()</code></h3>
+        ${renderTable(["#", "Column", "Non-Null Count", "Dtype"], infoRows, 30)}
+        <h3>Statistical Summary — <code>df.describe()</code></h3>
+        ${renderTable(["Column", "count", "mean", "std", "min", "25%", "50%", "75%", "max"], describeRows, 30)}
+      `;
+
+      // ---------------- STEP 2: DATA CLEANING ----------------
+      let dfClean = cloneRows(df);
+      const cleanLogs = [];
+
+      // 2A. Missing values
+      const missingTable = rawHeaders.map(col => {
+        const cnt = dfClean.filter(r => isMissing(r[col])).length;
+        return {
+          Column: col,
+          Type: rawNumCols.includes(col) ? "Numerical" : "Categorical",
+          Missing_Count: cnt,
+          Missing_Percent: ((cnt / dfClean.length) * 100).toFixed(2) + "%"
+        };
+      }).filter(x => x.Missing_Count > 0);
+
+      rawNumCols.forEach(col => {
+        const missingCnt = dfClean.filter(r => isMissing(r[col])).length;
+        if (missingCnt > 0) {
+          const vals = toNumArray(dfClean, col);
+          const sk = skewness(vals);
+          const useMedian = Math.abs(sk) > 1.0;
+          const fillVal = useMedian ? median(vals) : mean(vals);
+          dfClean.forEach(r => { if (isMissing(r[col])) r[col] = Number(fillVal.toFixed(4)); });
+          cleanLogs.push(`Filled '${col}' (${missingCnt} missing) using ${useMedian ? "median" : "mean"} = ${fillVal.toFixed(2)} (skew=${sk.toFixed(2)}).`);
+        }
+      });
+
+      rawCatCols.forEach(col => {
+        const missingCnt = dfClean.filter(r => isMissing(r[col])).length;
+        if (missingCnt > 0) {
+          const vals = dfClean.map(r => r[col]).filter(v => !isMissing(v)).map(v => String(v).trim());
+          const modeVal = mode(vals);
+          dfClean.forEach(r => { if (isMissing(r[col])) r[col] = modeVal; });
+          cleanLogs.push(`Filled '${col}' (${missingCnt} missing) using mode = '${modeVal}'.`);
+        }
+      });
+
+      // 2B. Duplicates
+      const seen = new Set();
+      const dupIndices = new Set();
+      dfClean.forEach((r, idx) => {
+        const key = JSON.stringify(rawHeaders.map(h => r[h]));
+        if (seen.has(key)) dupIndices.add(idx);
+        else seen.add(key);
+      });
+      const dupCount = dupIndices.size;
+      if (dupCount > 0) {
+        dfClean = dfClean.filter((_, idx) => !dupIndices.has(idx));
+        cleanLogs.push(`Removed ${dupCount} duplicate row(s). New shape: (${dfClean.length}, ${rawHeaders.length}).`);
+      } else {
+        cleanLogs.push("Duplicate check: 0 duplicate rows found. No rows removed.");
+      }
+
+      // 2C. Inconsistent values (strip + collapse spaces + Title Case)
+      let trimmedCount = 0;
+      rawCatCols.forEach(col => {
+        dfClean.forEach(r => {
+          const orig = String(r[col]);
+          const cleaned = orig.trim().replace(/\s+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+          if (orig !== cleaned) trimmedCount++;
+          r[col] = cleaned;
+        });
+      });
+      cleanLogs.push(`Normalized whitespace & capitalization across ${rawCatCols.length} categorical columns (${trimmedCount} cell(s) updated).`);
+
+      // 2D. Data types check
+      const cleanDtypeRows = rawHeaders.map(col => {
+        let dtype = "object";
+        if (rawNumCols.includes(col)) {
+          const allInt = dfClean.every(r => Number.isInteger(Number(r[col])));
+          dtype = allInt ? "int64" : "float64";
+        }
+        return { Column: col, Dtype: dtype };
+      });
+
+      document.getElementById("step2Content").innerHTML = `
+        <h3>2A. Missing Values Detected</h3>
+        ${missingTable.length ? renderTable(["Column", "Type", "Missing_Count", "Missing_Percent"], missingTable, 25) : '<div class="note">No missing values found in this dataset.</div>'}
+        <h3>2B–2C. Cleaning Actions Log</h3>
+        <div class="log-box">${cleanLogs.join("\n")}</div>
+        <h3>2D. Verified Data Types After Cleaning</h3>
+        ${renderTable(["Column", "Dtype"], cleanDtypeRows, 25)}
+      `;
+
+      // ---------------- STEP 3: STANDARDIZATION ----------------
+      const dfProcessed = cloneRows(dfClean);
+      const activeNumFeatures = NUM_FEATURES.filter(c => rawHeaders.includes(c) && rawNumCols.includes(c));
+      const zSummary = [];
+
+      activeNumFeatures.forEach(col => {
+        const arr = toNumArray(dfProcessed, col);
+        const m = mean(arr);
+        const s = std(arr, 0); // ddof=0
+        const zCol = `${col}_Z`;
+        if (s !== 0) {
+          dfProcessed.forEach(r => { r[zCol] = Number(((Number(r[col]) - m) / s).toFixed(6)); });
+          const zArr = toNumArray(dfProcessed, zCol);
+          zSummary.push({
+            Standardized_Column: zCol,
+            Original_Mean: m.toFixed(4),
+            Original_Std: s.toFixed(4),
+            Z_Mean: mean(zArr).toFixed(4),
+            Z_Std: std(zArr, 0).toFixed(4),
+          });
+        }
+      });
+
+      document.getElementById("step3Content").innerHTML = `
+        <div class="note">
+          Standardized <strong>${activeNumFeatures.length}</strong> numerical feature columns using <code>Z = (X - Mean) / Std</code> (<code>ddof=0</code>).
+          Categorical columns and the target column <code>Exam_Score</code> were intentionally left unstandardized, and original columns were preserved.
+        </div>
+        ${renderTable(["Standardized_Column", "Original_Mean", "Original_Std", "Z_Mean", "Z_Std"], zSummary, 20)}
+      `;
+
+      // ---------------- STEP 4: DATA TRANSFORMATION ----------------
+      const transLogs = [];
+
+      const binaryMap = { No: 0, Yes: 1 };
+      BINARY_COLS.filter(c => rawHeaders.includes(c)).forEach(col => {
+        const uniq = new Set(dfProcessed.map(r => r[col]));
+        if ([...uniq].every(v => v in binaryMap)) {
+          dfProcessed.forEach(r => { r[col] = binaryMap[r[col]]; });
+          transLogs.push(`map(): '${col}' -> {No: 0, Yes: 1}`);
+        }
+      });
+
+      const peerMap = { Negative: 0, Neutral: 1, Positive: 2 };
+      if (rawHeaders.includes("Peer_Influence")) {
+        const uniq = new Set(dfProcessed.map(r => r["Peer_Influence"]));
+        if ([...uniq].every(v => v in peerMap)) {
+          dfProcessed.forEach(r => { r["Peer_Influence"] = peerMap[r["Peer_Influence"]]; });
+          transLogs.push(`replace(): 'Peer_Influence' -> {Negative: 0, Neutral: 1, Positive: 2}`);
+        }
+      }
+
+      const lmhMap = { Low: 0, Medium: 1, High: 2 };
+      ORDINAL_LMH_COLS.filter(c => rawHeaders.includes(c)).forEach(col => {
+        const uniq = new Set(dfProcessed.map(r => r[col]));
+        if ([...uniq].every(v => v in lmhMap)) {
+          dfProcessed.forEach(r => { r[col] = lmhMap[r[col]]; });
+          transLogs.push(`Ordinal encode: '${col}' -> {Low: 0, Medium: 1, High: 2}`);
+        }
+      });
+
+      const eduMap = { "High School": 0, College: 1, Postgraduate: 2 };
+      if (rawHeaders.includes("Parental_Education_Level")) {
+        const uniq = new Set(dfProcessed.map(r => r["Parental_Education_Level"]));
+        if ([...uniq].every(v => v in eduMap)) {
+          dfProcessed.forEach(r => { r["Parental_Education_Level"] = eduMap[r["Parental_Education_Level"]]; });
+          transLogs.push(`Ordinal encode: 'Parental_Education_Level' -> {'High School': 0, College: 1, Postgraduate: 2}`);
+        }
+      }
+
+      const distMap = { Near: 0, Moderate: 1, Far: 2 };
+      if (rawHeaders.includes("Distance_from_Home")) {
+        const uniq = new Set(dfProcessed.map(r => r["Distance_from_Home"]));
+        if ([...uniq].every(v => v in distMap)) {
+          dfProcessed.forEach(r => { r["Distance_from_Home"] = distMap[r["Distance_from_Home"]]; });
+          transLogs.push(`Ordinal encode: 'Distance_from_Home' -> {Near: 0, Moderate: 1, Far: 2}`);
+        }
+      }
+
+      // get_dummies for nominal columns
+      const activeNominal = NOMINAL_COLS.filter(c => rawHeaders.includes(c));
+      activeNominal.forEach(col => {
+        const cats = [...new Set(dfProcessed.map(r => r[col]))].sort();
+        dfProcessed.forEach(r => {
+          const val = r[col];
+          cats.forEach(cat => { r[`${col}_${cat}`] = val === cat ? 1 : 0; });
+          delete r[col];
+        });
+        transLogs.push(`get_dummies(): '${col}' -> [${cats.map(c => `${col}_${c}`).join(", ")}]`);
+      });
+
+      // Skewness & conditional log1p
+      const skewRows = [];
+      const skewCandidates = rawNumCols;
+      skewCandidates.forEach(col => {
+        const arr = toNumArray(dfProcessed, col);
+        const sk = skewness(arr);
+        const minV = Math.min(...arr);
+        const applied = Math.abs(sk) > 1.0 && minV >= 0;
+        let newSk = "—";
+        if (applied) {
+          dfProcessed.forEach(r => { r[`${col}_log1p`] = Number(Math.log1p(Number(r[col])).toFixed(6)); });
+          newSk = skewness(toNumArray(dfProcessed, `${col}_log1p`)).toFixed(4);
+          transLogs.push(`np.log1p(): Applied to '${col}' (skew=${sk.toFixed(4)} -> ${newSk}).`);
+        }
+        skewRows.push({
+          Column: col,
+          Skewness: sk.toFixed(4),
+          Min_Value: minV,
+          Log1p_Applied: applied ? "Yes" : "No (not needed)",
+          New_Skewness: newSk
+        });
+      });
+
+      document.getElementById("step4Content").innerHTML = `
+        <h3>Encoding &amp; Mapping Summary</h3>
+        <div class="log-box">${transLogs.join("\n")}</div>
+        <h3>Skewness Check &amp; Conditional <code>np.log1p()</code></h3>
+        ${renderTable(["Column", "Skewness", "Min_Value", "Log1p_Applied", "New_Skewness"], skewRows, 20)}
+      `;
+
+      // ---------------- STEP 5: FINAL VALIDATION ----------------
+      const procHeaders = Object.keys(dfProcessed[0]);
+      const finalMissing = procHeaders.reduce((acc, c) => acc + dfProcessed.filter(r => isMissing(r[c])).length, 0);
+      const finalSeen = new Set();
+      let finalDups = 0;
+      dfProcessed.forEach(r => {
+        const key = JSON.stringify(procHeaders.map(h => r[h]));
+        if (finalSeen.has(key)) finalDups++;
+        else finalSeen.add(key);
+      });
+
+      const addedCols = procHeaders.filter(c => !rawHeaders.includes(c));
+      const replacedCols = rawHeaders.filter(c => !procHeaders.includes(c));
+
+      document.getElementById("step5Content").innerHTML = `
+        <div class="cards">
+          <div class="card"><div class="card-label">Original Shape</div><div class="card-value">${df.length} &times; ${rawHeaders.length}</div></div>
+          <div class="card"><div class="card-label">Processed Shape</div><div class="card-value">${dfProcessed.length} &times; ${procHeaders.length}</div></div>
+          <div class="card"><div class="card-label">Final Missing Values</div><div class="card-value" style="color:#22c55e;">${finalMissing}</div></div>
+          <div class="card"><div class="card-label">Final Duplicate Rows</div><div class="card-value" style="color:#22c55e;">${finalDups}</div></div>
+        </div>
+        <div class="log-box">Added columns (${addedCols.length}): ${addedCols.join(", ") || "None"}\nReplaced nominal columns (${replacedCols.length}): ${replacedCols.join(", ") || "None"}</div>
+        <h3>Final Processed Dataset Preview (First 10 Rows)</h3>
+        ${renderTable(procHeaders, dfProcessed, 10)}
+      `;
+
+      state = { raw: { headers: rawHeaders, data: df }, clean: dfClean, processed: { headers: procHeaders, data: dfProcessed } };
+      document.getElementById("downloadCsvBtn").disabled = false;
+      document.getElementById("statusPill").textContent = `${sourceLabel}: ${df.length} rows × ${rawHeaders.length} cols → ${procHeaders.length} processed cols`;
+    }
+
+    // Generate 50 realistic sample rows matching StudentPerformanceFactors.csv schema
+    function generateSampleData() {
+      const headers = [
+        "Hours_Studied", "Attendance", "Parental_Involvement", "Access_to_Resources",
+        "Extracurricular_Activities", "Sleep_Hours", "Previous_Scores", "Motivation_Level",
+        "Internet_Access", "Tutoring_Sessions", "Family_Income", "Teacher_Quality",
+        "School_Type", "Peer_Influence", "Physical_Activity", "Learning_Disabilities",
+        "Parental_Education_Level", "Distance_from_Home", "Gender", "Exam_Score"
+      ];
+      const lmh = ["Low", "Medium", "High"];
+      const yesNo = ["Yes", "No"];
+      const rows = [];
+      for (let i = 0; i < 49; i++) {
+        const hours = 10 + ((i * 3) % 25);
+        const att = 65 + ((i * 7) % 35);
+        const prev = 55 + ((i * 11) % 42);
+        const exam = Math.min(100, Math.round(45 + hours * 0.6 + att * 0.25 + prev * 0.15));
+        rows.push({
+          Hours_Studied: hours,
+          Attendance: att,
+          Parental_Involvement: i % 10 === 0 ? " high " : lmh[i % 3],
+          Access_to_Resources: lmh[(i + 1) % 3],
+          Extracurricular_Activities: yesNo[i % 2],
+          Sleep_Hours: 5 + (i % 5),
+          Previous_Scores: prev,
+          Motivation_Level: lmh[(i + 2) % 3],
+          Internet_Access: i % 8 === 0 ? "No" : "Yes",
+          Tutoring_Sessions: i % 4,
+          Family_Income: lmh[i % 3],
+          Teacher_Quality: i % 15 === 0 ? null : (i % 7 === 0 ? "medium " : lmh[(i + 1) % 3]),
+          School_Type: i % 3 === 0 ? "Private" : "Public",
+          Peer_Influence: ["Negative", "Neutral", "Positive"][i % 3],
+          Physical_Activity: 1 + (i % 6),
+          Learning_Disabilities: i % 9 === 0 ? "Yes" : "No",
+          Parental_Education_Level: i % 17 === 0 ? null : ["High School", "College", "Postgraduate"][i % 3],
+          Distance_from_Home: i % 19 === 0 ? null : ["Near", "Moderate", "Far"][i % 3],
+          Gender: i % 2 === 0 ? "Male" : "Female",
+          Exam_Score: exam
+        });
+      }
+      // Include 1 exact duplicate to demonstrate Step 2B
+      rows.push({ ...rows[0] });
+      return { headers, rows };
+    }
+
+    document.getElementById("csvFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const { headers, data } = parseCSV(reader.result);
+          runPipeline(headers, data, file.name);
+        } catch (err) {
+          alert("Could not parse CSV: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("loadDemoBtn").addEventListener("click", () => {
+      const { headers, rows } = generateSampleData();
+      runPipeline(headers, rows, "Sample Data (Demo)");
+    });
+
+    document.getElementById("downloadCsvBtn").addEventListener("click", () => {
+      if (!state.processed) return;
+      const { headers, data } = state.processed;
+      const lines = [
+        headers.join(","),
+        ...data.map(r => headers.map(h => {
+          const v = r[h] ?? "";
+          const s = String(v);
+          return s.includes(",") || s.includes('"') ? `"${s.replace(/"/g, '""')}"` : s;
+        }).join(","))
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "StudentPerformanceFactors_processed.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

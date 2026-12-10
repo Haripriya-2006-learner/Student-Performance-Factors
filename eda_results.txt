@@ -1,0 +1,208 @@
+=== 1. FIRST 5 ROWS ===
+   Hours_Studied  Attendance Parental_Involvement Access_to_Resources Extracurricular_Activities  Sleep_Hours  Previous_Scores  \
+0             23          84                  Low                High                         No            7               73   
+1             19          64                  Low              Medium                         No            8               59   
+2             24          98               Medium              Medium                        Yes            7               91   
+3             29          89                  Low              Medium                        Yes            8               98   
+4             19          92               Medium              Medium                        Yes            6               65   
+
+  Motivation_Level Internet_Access  Tutoring_Sessions Family_Income Teacher_Quality School_Type Peer_Influence  Physical_Activity  \
+0              Low             Yes                  0           Low          Medium      Public       Positive                  3   
+1              Low             Yes                  2        Medium          Medium      Public       Negative                  4   
+2           Medium             Yes                  2        Medium          Medium      Public        Neutral                  4   
+3           Medium             Yes                  1        Medium          Medium      Public       Negative                  4   
+4           Medium             Yes                  3        Medium            High      Public        Neutral                  4   
+
+  Learning_Disabilities Parental_Education_Level Distance_from_Home  Gender  Exam_Score  
+0                    No              High School               Near    Male          67  
+1                    No                  College           Moderate  Female          61  
+2                    No             Postgraduate               Near    Male          74  
+3                    No              High School           Moderate    Male          71  
+4                    No                  College               Near  Female          70  
+
+=== 2. LAST 5 ROWS ===
+      Hours_Studied  Attendance Parental_Involvement Access_to_Resources Extracurricular_Activities  Sleep_Hours  Previous_Scores  \
+6602             25          69                 High              Medium                         No            7               76   
+6603             23          76                 High              Medium                         No            8               81   
+6604             20          90               Medium                 Low                        Yes            6               65   
+6605             10          86                 High                High                        Yes            6               91   
+6606             15          67               Medium                 Low                        Yes            9               94   
+
+     Motivation_Level Internet_Access  Tutoring_Sessions Family_Income Teacher_Quality School_Type Peer_Influence  Physical_Activity  \
+6602           Medium             Yes                  1          High          Medium      Public       Positive                  2   
+6603           Medium             Yes                  3           Low            High      Public       Positive                  2   
+6604              Low             Yes                  3           Low          Medium      Public       Negative                  2   
+6605             High             Yes                  2           Low          Medium     Private       Positive                  3   
+6606           Medium             Yes                  0        Medium          Medium      Public       Positive                  4   
+
+     Learning_Disabilities Parental_Education_Level Distance_from_Home  Gender  Exam_Score  
+6602                    No              High School               Near  Female          68  
+6603                    No              High School               Near  Female          69  
+6604                    No             Postgraduate               Near  Female          68  
+6605                    No              High School                Far  Female          68  
+6606                    No             Postgraduate               Near    Male          64  
+
+=== 3. DATASET SHAPE ===
+Rows: 6607, Columns: 20
+
+=== 4. COLUMN NAMES ===
+['Hours_Studied', 'Attendance', 'Parental_Involvement', 'Access_to_Resources', 'Extracurricular_Activities', 'Sleep_Hours', 'Previous_Scores', 'Motivation_Level', 'Internet_Access', 'Tutoring_Sessions', 'Family_Income', 'Teacher_Quality', 'School_Type', 'Peer_Influence', 'Physical_Activity', 'Learning_Disabilities', 'Parental_Education_Level', 'Distance_from_Home', 'Gender', 'Exam_Score']
+
+=== 5. DATA TYPES ===
+Hours_Studied                 int64
+Attendance                    int64
+Parental_Involvement            str
+Access_to_Resources             str
+Extracurricular_Activities      str
+Sleep_Hours                   int64
+Previous_Scores               int64
+Motivation_Level                str
+Internet_Access                 str
+Tutoring_Sessions             int64
+Family_Income                   str
+Teacher_Quality                 str
+School_Type                     str
+Peer_Influence                  str
+Physical_Activity             int64
+Learning_Disabilities           str
+Parental_Education_Level        str
+Distance_from_Home              str
+Gender                          str
+Exam_Score                    int64
+dtype: object
+
+=== 6. SEPARATED COLUMNS ===
+Numerical columns (7): ['Hours_Studied', 'Attendance', 'Sleep_Hours', 'Previous_Scores', 'Tutoring_Sessions', 'Physical_Activity', 'Exam_Score']
+Categorical columns (13): ['Parental_Involvement', 'Access_to_Resources', 'Extracurricular_Activities', 'Motivation_Level', 'Internet_Access', 'Family_Income', 'Teacher_Quality', 'School_Type', 'Peer_Influence', 'Learning_Disabilities', 'Parental_Education_Level', 'Distance_from_Home', 'Gender']
+
+=== 7. DESCRIPTIVE STATISTICS (NUMERICAL) ===
+       Hours_Studied  Attendance  Sleep_Hours  Previous_Scores  Tutoring_Sessions  Physical_Activity  Exam_Score
+count        6607.00     6607.00      6607.00          6607.00            6607.00            6607.00     6607.00
+mean           19.98       79.98         7.03            75.07               1.49               2.97       67.24
+std             5.99       11.55         1.47            14.40               1.23               1.03        3.89
+min             1.00       60.00         4.00            50.00               0.00               0.00       55.00
+25%            16.00       70.00         6.00            63.00               1.00               2.00       65.00
+50%            20.00       80.00         7.00            75.00               1.00               3.00       67.00
+75%            24.00       90.00         8.00            88.00               2.00               4.00       69.00
+max            44.00      100.00        10.00           100.00               8.00               6.00      101.00
+
+=== 7B. DESCRIPTIVE STATISTICS (CATEGORICAL) ===
+       Parental_Involvement Access_to_Resources Extracurricular_Activities Motivation_Level Internet_Access Family_Income Teacher_Quality  \
+count                  6607                6607                       6607             6607            6607          6607            6607   
+unique                    3                   3                          2                3               2             3               3   
+top                  Medium              Medium                        Yes           Medium             Yes           Low          Medium   
+freq                   3362                3319                       3938             3351            6108          2672            4003   
+
+       School_Type Peer_Influence Learning_Disabilities Parental_Education_Level Distance_from_Home Gender  
+count         6607           6607                  6607                     6607               6607   6607  
+unique           2              3                     2                        3                  3      2  
+top         Public       Positive                    No              High School               Near   Male  
+freq          4598           2638                  5912                     3313               3951   3814  
+
+=== 8. MEAN, MEDIAN, AND MODE (NUMERICAL COLUMNS) ===
+                    Mean  Median Mode
+Hours_Studied      19.98    20.0   20
+Attendance         79.98    80.0   67
+Sleep_Hours         7.03     7.0    7
+Previous_Scores    75.07    75.0   66
+Tutoring_Sessions   1.49     1.0    1
+Physical_Activity   2.97     3.0    3
+Exam_Score         67.24    67.0   68
+
+=== 9. MINIMUM AND MAXIMUM VALUES (NUMERICAL COLUMNS) ===
+                   Min  Max  Range (Max - Min)
+Hours_Studied        1   44                 43
+Attendance          60  100                 40
+Sleep_Hours          4   10                  6
+Previous_Scores     50  100                 50
+Tutoring_Sessions    0    8                  8
+Physical_Activity    0    6                  6
+Exam_Score          55  101                 46
+
+=== 10. CATEGORICAL VALUE COUNTS ===
+
+-- Parental_Involvement --
+                      Count  Percent (%)
+Parental_Involvement                    
+Medium                 3362        50.89
+High                   1908        28.88
+Low                    1337        20.24
+
+-- Access_to_Resources --
+                     Count  Percent (%)
+Access_to_Resources                    
+Medium                3319        50.23
+High                  1975        29.89
+Low                   1313        19.87
+
+-- Extracurricular_Activities --
+                            Count  Percent (%)
+Extracurricular_Activities                    
+Yes                          3938         59.6
+No                           2669         40.4
+
+-- Motivation_Level --
+                  Count  Percent (%)
+Motivation_Level                    
+Medium             3351        50.72
+Low                1937        29.32
+High               1319        19.96
+
+-- Internet_Access --
+                 Count  Percent (%)
+Internet_Access                    
+Yes               6108        92.45
+No                 499         7.55
+
+-- Family_Income --
+               Count  Percent (%)
+Family_Income                    
+Low             2672        40.44
+Medium          2666        40.35
+High            1269        19.21
+
+-- Teacher_Quality --
+                 Count  Percent (%)
+Teacher_Quality                    
+Medium            4003        60.59
+High              1947        29.47
+Low                657         9.94
+
+-- School_Type --
+             Count  Percent (%)
+School_Type                    
+Public        4598        69.59
+Private       2009        30.41
+
+-- Peer_Influence --
+                Count  Percent (%)
+Peer_Influence                    
+Positive         2638        39.93
+Neutral          2592        39.23
+Negative         1377        20.84
+
+-- Learning_Disabilities --
+                       Count  Percent (%)
+Learning_Disabilities                    
+No                      5912        89.48
+Yes                      695        10.52
+
+-- Parental_Education_Level --
+                          Count  Percent (%)
+Parental_Education_Level                    
+High School                3313        50.14
+College                    1989        30.10
+Postgraduate               1305        19.75
+
+-- Distance_from_Home --
+                    Count  Percent (%)
+Distance_from_Home                    
+Near                 3951        59.80
+Moderate             1998        30.24
+Far                   658         9.96
+
+-- Gender --
+        Count  Percent (%)
+Gender                    
+Male     3814        57.73
+Female   2793        42.27

@@ -1,0 +1,89 @@
+=== 1-4. DISTRIBUTION, CENTRAL TENDENCY, STD & RANGE ===
+           Column  Mean  Median  Mode  Std_Dev  Variance  Min  Max  Range  IQR  Skewness  Kurtosis
+    Hours_Studied 19.98    20.0    20     5.99     35.89    1   44     43  8.0    0.0135    0.0178
+       Attendance 79.98    80.0    67    11.55    133.34   60  100     40 20.0    0.0137   -1.1944
+      Sleep_Hours  7.03     7.0     7     1.47      2.16    4   10      6  2.0   -0.0238   -0.5037
+  Previous_Scores 75.07    75.0    66    14.40    207.35   50  100     50 25.0   -0.0037   -1.1911
+Tutoring_Sessions  1.49     1.0     1     1.23      1.51    0    8      8  1.0    0.8155    0.6437
+Physical_Activity  2.97     3.0     3     1.03      1.06    0    6      6  2.0   -0.0314   -0.0594
+       Exam_Score 67.24    67.0    68     3.89     15.14   55  101     46  4.0    1.6448   10.5754
+
+=== EXAM_SCORE PERCENTILES ===
+0.01    59.0
+0.05    62.0
+0.10    63.0
+0.25    65.0
+0.50    67.0
+0.75    69.0
+0.90    72.0
+0.95    73.0
+0.99    76.0
+Name: Exam_Score, dtype: float64
+
+=== 5. OUTLIER DETECTION (IQR METHOD: Q1 - 1.5*IQR to Q3 + 1.5*IQR) ===
+           Column   Q1   Q3  IQR  Lower_Bound  Upper_Bound  Low_Outliers  High_Outliers  Total_Outliers  Outlier_Percent
+    Hours_Studied 16.0 24.0  8.0          4.0         36.0            21             22              43             0.65
+       Attendance 70.0 90.0 20.0         40.0        120.0             0              0               0             0.00
+      Sleep_Hours  6.0  8.0  2.0          3.0         11.0             0              0               0             0.00
+  Previous_Scores 63.0 88.0 25.0         25.5        125.5             0              0               0             0.00
+Tutoring_Sessions  1.0  2.0  1.0         -0.5          3.5             0            430             430             6.51
+Physical_Activity  2.0  4.0  2.0         -1.0          7.0             0              0               0             0.00
+       Exam_Score 65.0 69.0  4.0         59.0         75.0            28             76             104             1.57
+
+=== 6. INVESTIGATION: EXAM_SCORE > 100 ===
+Count of records with Exam_Score > 100: 1
+      Hours_Studied  Attendance Parental_Involvement Access_to_Resources Extracurricular_Activities  Sleep_Hours  Previous_Scores  \
+1525             27          98                  Low              Medium                        Yes            6               93   
+
+     Motivation_Level Internet_Access  Tutoring_Sessions Family_Income Teacher_Quality School_Type Peer_Influence  Physical_Activity  \
+1525              Low              No                  5          High            High      Public       Positive                  3   
+
+     Learning_Disabilities Parental_Education_Level Distance_from_Home  Gender  Exam_Score  
+1525                    No              High School           Moderate  Female         101  
+
+Records with Exam_Score >= 98 (top tail inspection):
+      Hours_Studied  Attendance  Previous_Scores  Tutoring_Sessions Parental_Involvement Access_to_Resources  Exam_Score
+1525             27          98               93                  5                  Low              Medium         101
+94               18          89               73                  3                 High              Medium         100
+2425             23          83               89                  1                 High                High          99
+3579             14          90               86                  4                 High                High          99
+4192             28          90               91                  0                  Low              Medium          98
+6347             28          96               98                  1                 High                 Low          98
+6393             16          83               92                  2                  Low              Medium          98
+
+=== 7. PEARSON CORRELATION MATRIX (NUMERICAL COLUMNS) ===
+                   Hours_Studied  Attendance  Sleep_Hours  Previous_Scores  Tutoring_Sessions  Physical_Activity  Exam_Score
+Hours_Studied             1.0000     -0.0099       0.0110           0.0248            -0.0143             0.0046      0.4455
+Attendance               -0.0099      1.0000      -0.0159          -0.0202             0.0143            -0.0224      0.5811
+Sleep_Hours               0.0110     -0.0159       1.0000          -0.0218            -0.0122            -0.0004     -0.0170
+Previous_Scores           0.0248     -0.0202      -0.0218           1.0000            -0.0131            -0.0113      0.1751
+Tutoring_Sessions        -0.0143      0.0143      -0.0122          -0.0131             1.0000             0.0177      0.1565
+Physical_Activity         0.0046     -0.0224      -0.0004          -0.0113             0.0177             1.0000      0.0278
+Exam_Score                0.4455      0.5811      -0.0170           0.1751             0.1565             0.0278      1.0000
+
+=== 8. CORRELATIONS WITH EXAM_SCORE (RANKED) ===
+Attendance           0.5811
+Hours_Studied        0.4455
+Previous_Scores      0.1751
+Tutoring_Sessions    0.1565
+Physical_Activity    0.0278
+Sleep_Hours         -0.0170
+Name: Exam_Score, dtype: float64
+
+=== 8B. EXAM_SCORE BY CATEGORICAL FACTORS ===
+                    Factor        Highest_Group       Lowest_Group  Mean_Gap
+       Access_to_Resources         High (68.09)         Low (66.2)      1.89
+      Parental_Involvement         High (68.09)        Low (66.36)      1.73
+     Learning_Disabilities           No (67.35)        Yes (66.27)      1.08
+  Parental_Education_Level Postgraduate (67.97) High School (66.9)      1.07
+            Peer_Influence     Positive (67.62)   Negative (66.56)      1.06
+        Distance_from_Home         Near (67.49)        Far (66.46)      1.03
+             Family_Income         High (67.84)        Low (66.85)      0.99
+          Motivation_Level          High (67.7)        Low (66.75)      0.95
+           Teacher_Quality         High (67.68)        Low (66.75)      0.93
+           Internet_Access          Yes (67.29)         No (66.54)      0.75
+Extracurricular_Activities          Yes (67.44)         No (66.93)      0.51
+               School_Type      Private (67.29)     Public (67.21)      0.08
+                    Gender       Female (67.24)       Male (67.23)      0.01
+
+Note: Correlation and group differences show statistical associations, not causation.

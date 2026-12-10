@@ -1,0 +1,422 @@
+=== Step 1: Selected Single Column (Hours_Studied) ===
+0       23
+1       19
+2       24
+3       29
+4       19
+        ..
+6602    25
+6603    23
+6604    20
+6605    10
+6606    15
+Name: Hours_Studied, Length: 6607, dtype: int64
+
+=== Step 1: Selected Multiple Columns (Hours_Studied, Attendance, Exam_Score) ===
+      Hours_Studied  Attendance  Exam_Score
+0                23          84          67
+1                19          64          61
+2                24          98          74
+3                29          89          71
+4                19          92          70
+...             ...         ...         ...
+6602             25          69          68
+6603             23          76          69
+6604             20          90          68
+6605             10          86          68
+6606             15          67          64
+
+[6607 rows x 3 columns]
+
+=== Step 2: Students with Attendance > 80 ===
+      Hours_Studied  Attendance Parental_Involvement Access_to_Resources Extracurricular_Activities  Sleep_Hours  Previous_Scores  \
+0                23          84                  Low                High                         No            7               73   
+2                24          98               Medium              Medium                        Yes            7               91   
+3                29          89                  Low              Medium                        Yes            8               98   
+4                19          92               Medium              Medium                        Yes            6               65   
+5                19          88               Medium              Medium                        Yes            8               89   
+...             ...         ...                  ...                 ...                        ...          ...              ...   
+6599             30          94               Medium                 Low                         No            5               52   
+6600             12          98               Medium                 Low                        Yes            4               54   
+6601             20          83               Medium                 Low                         No            6               51   
+6604             20          90               Medium                 Low                        Yes            6               65   
+6605             10          86                 High                High                        Yes            6               91   
+
+     Motivation_Level Internet_Access  Tutoring_Sessions Family_Income Teacher_Quality School_Type Peer_Influence  Physical_Activity  \
+0                 Low             Yes                  0           Low          Medium      Public       Positive                  3   
+2              Medium             Yes                  2        Medium          Medium      Public        Neutral                  4   
+3              Medium             Yes                  1        Medium          Medium      Public       Negative                  4   
+4              Medium             Yes                  3        Medium            High      Public        Neutral                  4   
+5              Medium             Yes                  3        Medium          Medium      Public       Positive                  3   
+...               ...             ...                ...           ...             ...         ...            ...                ...   
+6599              Low              No                  3          High          Medium     Private        Neutral                  2   
+6600           Medium             Yes                  2        Medium            High     Private        Neutral                  3   
+6601              Low             Yes                  2        Medium          Medium      Public        Neutral                  4   
+6604              Low             Yes                  3           Low          Medium      Public       Negative                  2   
+6605             High             Yes                  2           Low          Medium     Private       Positive                  3   
+
+     Learning_Disabilities Parental_Education_Level Distance_from_Home  Gender  Exam_Score  
+0                       No              High School               Near    Male          67  
+2                       No             Postgraduate               Near    Male          74  
+3                       No              High School           Moderate    Male          71  
+4                       No                  College               Near  Female          70  
+5                       No             Postgraduate               Near    Male          71  
+...                    ...                      ...                ...     ...         ...  
+6599                    No             Postgraduate           Moderate  Female          70  
+6600                    No              High School               Near  Female          67  
+6601                    No              High School           Moderate  Female          65  
+6604                    No             Postgraduate               Near  Female          68  
+6605                    No              High School                Far  Female          68  
+
+[3184 rows x 20 columns]
+Total students with Attendance > 80: 3184
+
+=== Step 2: Students with Exam_Score > 80 ===
+      Hours_Studied  Attendance Parental_Involvement Access_to_Resources Extracurricular_Activities  Sleep_Hours  Previous_Scores  \
+94               18          89                 High              Medium                        Yes            4               73   
+217              19          70               Medium                 Low                         No            7               54   
+404              17          77                  Low                High                        Yes            5               53   
+529              15          83               Medium              Medium                         No            7               97   
+558              22          70                  Low              Medium                         No            7               53   
+560              22          71                  Low                High                        Yes            9               56   
+770              24          96                  Low                High                         No            6               93   
+836              29          76               Medium              Medium                         No            8               96   
+919              21          74                 High              Medium                         No            6               94   
+1107             14          77                  Low                High                         No            6               75   
+1109             31          69               Medium              Medium                         No            7               52   
+1351              9          61                 High              Medium                        Yes            6               77   
+1525             27          98                  Low              Medium                        Yes            6               93   
+1607             30          98               Medium                 Low                        Yes            9               93   
+1844             21          92                 High                High                        Yes            9               58   
+2076             24          77                 High              Medium                        Yes            7               57   
+2292             21          70                 High                High                         No            9               66   
+2421             27          90                  Low              Medium                         No            9               52   
+2425             23          83                 High                High                        Yes            4               89   
+2513             18          86                 High              Medium                         No            8               60   
+2595              7          69               Medium                High                        Yes            8               54   
+2687             11          71                  Low              Medium                        Yes            8               55   
+2904             11          62                 High              Medium                        Yes            7               76   
+2954             14          75               Medium              Medium                        Yes            5               95   
+3124             19          90               Medium                High                        Yes            5               90   
+3141              7          63                 High                High                        Yes           10               90   
+3364             16          76               Medium                High                        Yes            6               63   
+3457             18          93               Medium              Medium                         No            7               76   
+3579             14          90                 High                High                        Yes            8               86   
+3924             18          87                  Low                 Low                         No            8               79   
+3932             25          66                 High              Medium                        Yes            7               55   
+4192             28          90                  Low              Medium                        Yes            9               91   
+4297             21          67               Medium              Medium                        Yes            6               88   
+4355             24          70               Medium                High                        Yes            9               52   
+4405             25          98               Medium              Medium                        Yes            7               90   
+4531             26          69                 High                High                         No            7               95   
+4583             25          73               Medium              Medium                        Yes            7               56   
+4666             16          71                  Low                 Low                        Yes            6               59   
+4779              1          88               Medium                High                        Yes            4               72   
+5966             25          99               Medium              Medium                        Yes            7               77   
+6347             28          96                 High                 Low                        Yes            4               98   
+6393             16          83                  Low              Medium                        Yes            8               92   
+6522             18          90                 High                High                        Yes            6               54   
+
+     Motivation_Level Internet_Access  Tutoring_Sessions Family_Income Teacher_Quality School_Type Peer_Influence  Physical_Activity  \
+94             Medium             Yes                  3          High          Medium     Private       Positive                  2   
+217              High             Yes                  0        Medium          Medium      Public       Positive                  2   
+404            Medium             Yes                  2          High          Medium      Public        Neutral                  3   
+529            Medium             Yes                  2           Low            High     Private        Neutral                  2   
+558               Low             Yes                  1           Low          Medium      Public       Positive                  3   
+560              High             Yes                  1           Low            High      Public        Neutral                  3   
+770            Medium             Yes                  2           Low          Medium      Public        Neutral                  2   
+836               Low             Yes                  2           Low          Medium      Public       Positive                  2   
+919            Medium             Yes                  1           Low            High      Public       Positive                  1   
+1107           Medium             Yes                  1        Medium            High      Public        Neutral                  4   
+1109           Medium              No                  2          High             Low      Public        Neutral                  5   
+1351              Low              No                  1          High          Medium     Private        Neutral                  2   
+1525              Low              No                  5          High            High      Public       Positive                  3   
+1607           Medium             Yes                  1           Low             Low     Private       Positive                  3   
+1844           Medium             Yes                  2          High          Medium      Public        Neutral                  5   
+2076           Medium             Yes                  3        Medium            High      Public       Positive                  2   
+2292           Medium             Yes                  1        Medium             Low      Public        Neutral                  4   
+2421              Low              No                  2           Low            High      Public       Positive                  2   
+2425              Low             Yes                  1        Medium          Medium      Public       Negative                  3   
+2513           Medium             Yes                  2           Low            High     Private        Neutral                  1   
+2595             High             Yes                  1        Medium            High      Public       Positive                  2   
+2687           Medium             Yes                  1           Low          Medium      Public       Negative                  3   
+2904             High             Yes                  3          High          Medium     Private        Neutral                  3   
+2954           Medium             Yes                  0        Medium          Medium      Public       Positive                  3   
+3124              Low             Yes                  0           Low          Medium      Public        Neutral                  2   
+3141           Medium             Yes                  0           Low          Medium     Private       Positive                  2   
+3364             High             Yes                  0           Low          Medium      Public       Positive                  1   
+3457              Low             Yes                  2        Medium          Medium     Private        Neutral                  4   
+3579           Medium             Yes                  4        Medium          Medium     Private       Negative                  2   
+3924             High             Yes                  1           Low            High      Public       Negative                  4   
+3932           Medium             Yes                  4        Medium          Medium      Public        Neutral                  2   
+4192           Medium             Yes                  0        Medium          Medium      Public       Positive                  2   
+4297           Medium             Yes                  1           Low          Medium     Private       Positive                  5   
+4355             High             Yes                  1           Low          Medium      Public       Positive                  2   
+4405             High             Yes                  1          High             Low      Public        Neutral                  4   
+4531              Low              No                  0        Medium          Medium      Public       Negative                  3   
+4583           Medium             Yes                  2          High          Medium      Public        Neutral                  4   
+4666             High             Yes                  1           Low            High      Public       Positive                  3   
+4779             High             Yes                  3        Medium          Medium     Private       Negative                  2   
+5966           Medium             Yes                  0          High            High      Public        Neutral                  3   
+6347             High             Yes                  1          High            High      Public       Positive                  3   
+6393              Low             Yes                  2          High            High      Public       Positive                  4   
+6522              Low             Yes                  1        Medium            High      Public       Negative                  3   
+
+     Learning_Disabilities Parental_Education_Level Distance_from_Home  Gender  Exam_Score  
+94                      No                  College               Near  Female         100  
+217                    Yes              High School           Moderate    Male          89  
+404                     No                  College               Near    Male          86  
+529                     No              High School               Near  Female          97  
+558                     No              High School               Near  Female          83  
+560                    Yes                  College               Near  Female          84  
+770                     No              High School           Moderate  Female          94  
+836                     No             Postgraduate           Moderate    Male          94  
+919                     No              High School               Near    Male          97  
+1107                   Yes              High School               Near  Female          89  
+1109                    No                  College                Far    Male          92  
+1351                    No              High School               Near    Male          82  
+1525                    No              High School           Moderate  Female         101  
+1607                    No              High School               Near    Male          88  
+1844                    No              High School           Moderate  Female          89  
+2076                    No                  College                Far    Male          84  
+2292                    No                  College           Moderate    Male          91  
+2421                   Yes                  College               Near    Male          86  
+2425                    No              High School                Far    Male          99  
+2513                    No                  College               Near    Male          88  
+2595                    No              High School                Far    Male          87  
+2687                    No                  College               Near  Female          87  
+2904                   Yes              High School           Moderate    Male          88  
+2954                    No                  College           Moderate    Male          82  
+3124                    No                  College                Far  Female          94  
+3141                   Yes              High School           Moderate    Male          86  
+3364                    No              High School               Near  Female          86  
+3457                    No              High School               Near  Female          96  
+3579                    No              High School               Near  Female          99  
+3924                    No                  College               Near    Male          82  
+3932                   Yes              High School           Moderate  Female          84  
+4192                    No                  College           Moderate  Female          98  
+4297                    No             Postgraduate               Near  Female          95  
+4355                    No             Postgraduate           Moderate    Male          85  
+4405                    No             Postgraduate               Near    Male          94  
+4531                    No             Postgraduate               Near  Female          93  
+4583                    No              High School               Near  Female          93  
+4666                    No             Postgraduate               Near    Male          82  
+4779                    No                  College               Near    Male          92  
+5966                    No              High School               Near    Male          97  
+6347                    No              High School               Near    Male          98  
+6393                    No             Postgraduate               Near  Female          98  
+6522                    No              High School               Near  Female          95  
+Total students with Exam_Score > 80: 43
+
+=== Step 3: Students Sorted by Exam_Score (Ascending: Lowest to Highest) ===
+      Hours_Studied  Attendance  Previous_Scores  Exam_Score
+1101              3          62               67          55
+5507              5          65               71          56
+5907              3          60               78          57
+3543             14          67               66          57
+5719              9          64               68          57
+...             ...         ...              ...         ...
+4192             28          90               91          98
+2425             23          83               89          99
+3579             14          90               86          99
+94               18          89               73         100
+1525             27          98               93         101
+
+[6607 rows x 4 columns]
+
+=== Step 3: Students Sorted by Exam_Score (Descending: Highest to Lowest) ===
+      Hours_Studied  Attendance  Previous_Scores  Exam_Score
+1525             27          98               93         101
+94               18          89               73         100
+2425             23          83               89          99
+3579             14          90               86          99
+6347             28          96               98          98
+...             ...         ...              ...         ...
+2880              7          66               68          57
+3543             14          67               66          57
+5719              9          64               68          57
+5507              5          65               71          56
+1101              3          62               67          55
+
+[6607 rows x 4 columns]
+
+=== Step 4: New Derived Columns Preview ===
+   Hours_Studied  Study_Hours_Category  Attendance Attendance_Category  Previous_Scores  Exam_Score  Score_Difference
+0             23  Moderate (15-24 hrs)          84   Moderate (70-89%)               73          67                -6
+1             19  Moderate (15-24 hrs)          64          Low (<70%)               59          61                 2
+2             24  Moderate (15-24 hrs)          98         High (90%+)               91          74               -17
+3             29        High (25+ hrs)          89   Moderate (70-89%)               98          71               -27
+4             19  Moderate (15-24 hrs)          92         High (90%+)               65          70                 5
+5             19  Moderate (15-24 hrs)          88   Moderate (70-89%)               89          71               -18
+6             29        High (25+ hrs)          84   Moderate (70-89%)               68          67                -1
+7             25        High (25+ hrs)          78   Moderate (70-89%)               50          66                16
+8             17  Moderate (15-24 hrs)          94         High (90%+)               80          69               -11
+9             23  Moderate (15-24 hrs)          98         High (90%+)               71          72                 1
+
+Study_Hours_Category counts:
+Study_Hours_Category
+Moderate (15-24 hrs)    3955
+High (25+ hrs)          1462
+Low (<15 hrs)           1190
+Name: count, dtype: int64
+
+Attendance_Category counts:
+Attendance_Category
+Moderate (70-89%)    3288
+High (90%+)          1746
+Low (<70%)           1573
+Name: count, dtype: int64
+
+=== Step 5: Conditional Value Updates (in separate df_updated) ===
+Support_Status distribution:
+Support_Status
+On Track         5031
+Needs Support    1452
+High Achiever     124
+Name: count, dtype: int64
+
+Updated Motivation_Updated distribution:
+Motivation_Updated
+Medium                     3351
+Low                        1517
+High                       1319
+Low (High Study Effort)     420
+Name: count, dtype: int64
+
+=== Step 6: Grouping - Average Exam_Score by Category ===
+
+-- Average Exam_Score by Parental_Involvement --
+Parental_Involvement
+High      68.09
+Medium    67.10
+Low       66.36
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Motivation_Level --
+Motivation_Level
+High      67.70
+Medium    67.33
+Low       66.75
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Gender --
+Gender
+Female    67.24
+Male      67.23
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by School_Type --
+School_Type
+Private    67.29
+Public     67.21
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Access_to_Resources --
+Access_to_Resources
+High      68.09
+Medium    67.13
+Low       66.20
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Teacher_Quality --
+Teacher_Quality
+High      67.68
+Medium    67.10
+Low       66.75
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Peer_Influence --
+Peer_Influence
+Positive    67.62
+Neutral     67.20
+Negative    66.56
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Internet_Access --
+Internet_Access
+Yes    67.29
+No     66.54
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Learning_Disabilities --
+Learning_Disabilities
+No     67.35
+Yes    66.27
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Family_Income --
+Family_Income
+High      67.84
+Medium    67.33
+Low       66.85
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Parental_Education_Level --
+Parental_Education_Level
+Postgraduate    67.97
+College         67.32
+High School     66.90
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Distance_from_Home --
+Distance_from_Home
+Near        67.49
+Moderate    66.98
+Far         66.46
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Extracurricular_Activities --
+Extracurricular_Activities
+Yes    67.44
+No     66.93
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Derived Study_Hours_Category --
+Study_Hours_Category
+High (25+ hrs)          69.66
+Moderate (15-24 hrs)    67.10
+Low (<15 hrs)           64.72
+Name: Exam_Score, dtype: float64
+
+-- Average Exam_Score by Derived Attendance_Category --
+Attendance_Category
+High (90%+)          70.14
+Moderate (70-89%)    67.14
+Low (<70%)           64.21
+Name: Exam_Score, dtype: float64
+
+=== Step 7: Group-Level Aggregations (count, mean, sum, min, max) ===
+
+-- Exam_Score Aggregations by Parental_Involvement --
+                      count   mean     sum  min  max
+Parental_Involvement                                
+High                   1908  68.09  129921   57  100
+Low                    1337  66.36   88721   56  101
+Medium                 3362  67.10  225584   55   97
+
+-- Exam_Score Aggregations by Motivation_Level --
+                  count   mean     sum  min  max
+Motivation_Level                                
+High               1319  67.70   89302   57   98
+Low                1937  66.75  129299   57  101
+Medium             3351  67.33  225625   55  100
+
+-- Exam_Score Aggregations by Gender --
+        count   mean     sum  min  max
+Gender                                
+Female   2793  67.24  187815   57  101
+Male     3814  67.23  256411   55   99
+
+-- Exam_Score Aggregations by School_Type --
+             count   mean     sum  min  max
+School_Type                                
+Private       2009  67.29  135181   56  100
+Public        4598  67.21  309045   55  101
+
+-- Hours_Studied & Exam_Score Aggregations by Study_Hours_Category --
+                     Hours_Studied                       Exam_Score                        
+                             count   mean    sum min max      count   mean     sum min  max
+Study_Hours_Category                                                                       
+High (25+ hrs)                1462  28.03  40975  25  44       1462  69.66  101836  61  101
+Low (<15 hrs)                 1190  11.24  13371   1  14       1190  64.72   77020  55   99
+Moderate (15-24 hrs)          3955  19.63  77631  15  24       3955  67.10  265370  58  100
